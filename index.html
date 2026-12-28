@@ -32,7 +32,7 @@
       </div>
       <aside class="hero-note">
         <span class="note-icon" aria-hidden="true">i</span>
-        <p><strong>Analysis requires the API.</strong> Run the backend locally or enter an approved API address below. This static dashboard does not calculate results on its own.</p>
+        <p><strong>Connected and ready to use.</strong> NijamIQ runs live on Render’s free tier (first click after idle may take ~50s to wake up). Do not upload confidential data.</p>
       </aside>
     </section>
 
@@ -80,6 +80,15 @@
                 <label for="target-power">Target power</label>
                 <input id="target-power" name="target_power" type="number" min="0.000001" max="0.999999" step="any" value="0.8" required>
               </div>
+              <div class="field">
+                <label for="planned-baseline-rate">Planned baseline rate (optional)</label>
+                <input id="planned-baseline-rate" type="number" min="0.000001" max="0.999999" step="any" placeholder="Uses observed control rate">
+                <small>Helpful when the observed control rate is 0% or near 100%.</small>
+              </div>
+              <label class="check-field field-wide" for="track-peeks-history">
+                <input id="track-peeks-history" type="checkbox">
+                Enforce anti-peeking from saved history (blocks repeat confirmatory checks of the same experiment ID)
+              </label>
             </div>
             <details class="plan-controls">
               <summary>Advanced plan and reliability settings</summary>
@@ -116,11 +125,6 @@
                 <div class="field">
                   <label for="interim-looks">Interim outcome reviews</label>
                   <input id="interim-looks" type="number" min="0" step="1" value="0" required>
-                </div>
-                <div class="field">
-                  <label for="planned-baseline-rate">Planned baseline rate (optional)</label>
-                  <input id="planned-baseline-rate" type="number" min="0.000001" max="0.999999" step="any" placeholder="Uses observed control rate">
-                  <small>Helpful when the observed control rate is 0% or near 100%.</small>
                 </div>
                 <div class="field">
                   <label for="expected-treatment-share">Planned treatment allocation</label>
@@ -164,10 +168,6 @@
                 <label class="check-field" for="optional-stopping">
                   <input id="optional-stopping" type="checkbox">
                   Optional stopping was used
-                </label>
-                <label class="check-field" for="track-peeks-history">
-                  <input id="track-peeks-history" type="checkbox">
-                  Enforce anti-peeking from saved history
                 </label>
               </div>
             </details>
