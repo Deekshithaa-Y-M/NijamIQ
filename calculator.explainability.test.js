@@ -12,7 +12,7 @@ describe('Legacy frontend interpretation boundary', () => {
     expect(calculatorSource).not.toContain('confidence > 95');
     expect(calculatorSource).toContain('isSignificant: pValue < 0.05');
     expect(pageSource).toContain('Legacy standalone calculator');
-    expect(pageSource).toContain('not the authoritative ExperimentLens analysis');
+    expect(pageSource).toContain('not the authoritative NijamIQ analysis');
   });
 
   test('clears every explanation field when results are cleared or errors occur', () => {

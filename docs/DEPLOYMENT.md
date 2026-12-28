@@ -1,5 +1,10 @@
 # Deployment Guide (Beginner-Friendly)
 
+**Live Demo:** <https://deekshithaa-y-m.github.io/NijamIQ/>  
+**Live API:** <https://nijamiq-api.onrender.com> (`/health`, `/docs`)
+
+> **⚠️ Data Privacy Warning:** On an open public demo (no `EXPERIMENTLENS_API_KEY`), anyone visiting the site shares the temporary SQLite history until Render restarts. **Never upload personal identifiers, customer records, or confidential business data.**
+
 This app has two parts:
 1. **The website (frontend)**: `index.html`, `experimentlens.css`, `experimentlens.js` (static files you can host free on **GitHub Pages**).
 2. **The brain (Python API backend)**: FastAPI inside `backend/`, packaged with `Dockerfile` (you can host it on **Render** using the included `render.yaml`).

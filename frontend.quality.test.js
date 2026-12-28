@@ -283,7 +283,7 @@ describe("Legacy accessibility automation", () => {
   test("legacy tool remains clearly labelled and has labelled inputs", () => {
     expect(document.querySelector("h1").textContent).toContain("Legacy");
     expect(document.querySelectorAll("label").length).toBe(4);
-    expect(document.querySelector("a[href='../index.html']").textContent).toContain("ExperimentLens dashboard");
+    expect(document.querySelector("a[href='../index.html']").textContent).toContain("NijamIQ dashboard");
     expect(css).toMatch(/:focus/);
   });
 });

@@ -185,7 +185,7 @@
               <div class="field">
                 <label for="csv-file">Upload a CSV file (optional)</label>
                 <input id="csv-file" type="file" accept=".csv,text/csv">
-                <small>Expected columns: <code>user_id</code>, <code>group</code> (<code>control</code>/<code>treatment</code>), <code>converted</code> (<code>0</code>/<code>1</code>), and timezone-aware ISO <code>timestamp</code>.</small>
+                <small>Expected columns: <code>user_id</code>, <code>group</code> (<code>control</code>/<code>treatment</code>), <code>converted</code> (<code>0</code>/<code>1</code>), and timezone-aware ISO <code>timestamp</code>. <strong>Do not upload real personal or confidential data</strong> — use synthetic or anonymized CSVs only.</small>
               </div>
               <details class="csv-options">
                 <summary>Optional CSV time window and column mapping</summary>
@@ -529,7 +529,7 @@
         <button id="refresh-history-btn" class="secondary-button" type="button">Refresh history</button>
       </div>
       <div class="panel">
-        <p id="history-status" class="panel-subcopy">Past runs and pre-generated reports are saved locally in SQLite so downloads never recalculate from scratch.</p>
+        <p id="history-status" class="panel-subcopy">Past runs and pre-generated reports are saved in SQLite so downloads never recalculate. On the public demo, history is <strong>shared and temporary</strong> (wiped when Render restarts) — do not enter sensitive names or confidential data.</p>
         <ul id="history-list" class="history-list"></ul>
       </div>
     </section>
@@ -542,7 +542,7 @@
         <article><span>02</span><h3>Reports estimates with uncertainty</h3><p>Shows effect estimates, confidence intervals, p-values, and practical thresholds separately.</p></article>
         <article><span>03</span><h3>Keeps limitations visible</h3><p>A blocked or exploratory result is not presented as a confirmatory win. Statistical evidence alone does not establish causality.</p></article>
       </div>
-      <p class="privacy-note">Requests and uploaded CSV files are parsed in memory by the API. Do not send sensitive identifiers or confidential datasets.</p>
+      <p class="privacy-note"><strong>Data privacy:</strong> Uploaded CSV rows are parsed in memory and never stored row-by-row. Summary counts, configuration, and generated reports are saved in SQLite (temporary and shared on the public demo until Render restarts; local to your machine when run locally). <strong>Never enter personal identifiers, customer records, or confidential business data</strong> in the public demo.</p>
     </section>
     <footer class="site-footer">
       <a href="legacy/index.html">Open the legacy standalone calculator</a>

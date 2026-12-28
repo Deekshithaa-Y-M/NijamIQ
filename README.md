@@ -1,7 +1,10 @@
 # NijamIQ
 
 **Live Demo:** <https://deekshithaa-y-m.github.io/NijamIQ/>  
-**Live API:** <https://nijamiq-api.onrender.com/docs> *(health check: `/health` — free tier wakes in ~50s after 15 min idle)*
+**Live API:** <https://nijamiq-api.onrender.com/docs> *(health check: `/health` — free tier wakes in ~50s after 15 min idle)*  
+**License:** [MIT](LICENSE) · **CI:** All checks passing (Python 3.10/3.11/3.12, Frontend, Docker, Pages)
+
+> **⚠️ Data Privacy Warning (Public Demo):** Do **not** enter personal identifiers, customer records, real user emails/IDs, or confidential company datasets on the public demo. Uploaded CSV rows are parsed in memory and never saved row-by-row, **but** summary counts, configuration, and generated reports are stored in SQLite — which is **shared and temporary** on Render's free tier (wiped when the server restarts). Use synthetic or anonymized data only; for private use, run locally or set `EXPERIMENTLENS_API_KEY`.
 
 NijamIQ (*Nijam* = truth/reality in Tamil + *IQ*) is a full-stack experiment-analysis system: a static browser dashboard connected to a Python/FastAPI statistical service. It analyzes A/B experiments (binary conversion and continuous metrics like revenue/AOV/latency), multi-arm A/B/C+ tests, and secondary guardrail metrics — with raw CSV upload, saved SQLite history, real anti-peeking tracking, optional API-key auth, and pre-generated JSON/HTML reports.
 
@@ -11,6 +14,29 @@ The original standalone calculator remains available at
 [`legacy/index.html`](legacy/index.html) as a separately labelled educational
 tool. It is not the main dashboard and is not the authoritative analysis
 surface.
+
+## Project Structure
+
+```text
+NijamIQ/
+├── index.html                 # Main NijamIQ web dashboard (GitHub Pages)
+├── experimentlens.css / .js   # Dashboard styling & API client
+├── legacy/index.html          # Standalone legacy educational calculator
+├── backend/
+│   ├── src/experimentlens/    # FastAPI boundary, stats engine, CSV ingestion, SQLite storage
+│   ├── tests/                 # 164 unit, property, API, CSV, storage & security tests
+│   └── constraints.txt        # Pinned CI dependency versions
+├── data/examples/             # Fully synthetic sample CSV fixture
+├── docs/
+│   ├── DEPLOYMENT.md          # Render + GitHub Pages setup guide
+│   ├── statistical-specification.md
+│   ├── portfolio/             # Technical report, architecture, slides, notebook links
+│   └── archive/               # Historical phase reports & manual test HTML pages
+├── notebooks/                 # Simulation validation notebook
+├── Dockerfile / compose.yaml  # Container build & local compose setup
+├── render.yaml                # Render Blueprint for one-click API hosting
+└── LICENSE                    # MIT License
+```
 
 ## What NijamIQ includes
 
